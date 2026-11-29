@@ -1,10 +1,13 @@
 
-import { useState } from 'react';
+import { Formik } from 'formik';
+import * as yup from 'yup';
+
 import {
   View,
   TextInput,
   Button,
   StyleSheet,
+  Text,
 } from 'react-native';
 
 const styles = StyleSheet.create({
@@ -19,42 +22,95 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: '#fff',
   },
+  error: {
+    color: 'red',
+  },
+  invalidInput: {
+    borderColor: 'red',
+  },
+});
+
+const initialValues = {
+  username: '',
+  password: '',
+};
+
+const validationSchema = yup.object().shape({
+  username: yup
+    .string()
+    .required('Username is required'),
+
+  password: yup
+    .string()
+    .required('Password is required'),
 });
 
 const SignIn = () => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-
-  const onSubmit = () => {
-    console.log({
-      username,
-      password,
-    });
+  const onSubmit = (values) => {
+    console.log(values);
   };
 
   return (
-    <View style={styles.container}>
-      <TextInput
-        style={styles.input}
-        placeholder="Username"
-        value={username}
-        onChangeText={setUsername}
-        autoCapitalize="none"
-      />
+    <Formik
+      initialValues={initialValues}
+      onSubmit={onSubmit}
+      validationSchema={validationSchema}
+    >
+      {({
+        handleChange,
+        handleBlur,
+        handleSubmit,
+        values,
+        errors,
+        touched,
+      }) => (
+        <View style={styles.container}>
+          <TextInput
+            style={[
+              styles.input,
+              touched.username &&
+                errors.username &&
+                styles.invalidInput,
+            ]}
+            placeholder="Username"
+            value={values.username}
+            onChangeText={handleChange('username')}
+            onBlur={handleBlur('username')}
+          />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry={true}
-      />
+          {touched.username && errors.username && (
+            <Text style={styles.error}>
+              {errors.username}
+            </Text>
+          )}
 
-      <Button
-        title="Sign in"
-        onPress={onSubmit}
-      />
-    </View>
+          <TextInput
+            style={[
+              styles.input,
+              touched.password &&
+                errors.password &&
+                styles.invalidInput,
+            ]}
+            placeholder="Password"
+            secureTextEntry
+            value={values.password}
+            onChangeText={handleChange('password')}
+            onBlur={handleBlur('password')}
+          />
+
+          {touched.password && errors.password && (
+            <Text style={styles.error}>
+              {errors.password}
+            </Text>
+          )}
+
+          <Button
+            title="Sign in"
+            onPress={handleSubmit}
+          />
+        </View>
+      )}
+    </Formik>
   );
 };
 
