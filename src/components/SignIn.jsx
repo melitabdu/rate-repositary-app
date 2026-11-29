@@ -23,10 +23,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   error: {
-    color: 'red',
+    color: '#d73a4a',
   },
   invalidInput: {
-    borderColor: 'red',
+    borderColor: '#d73a4a',
   },
 });
 
