@@ -1,14 +1,24 @@
+import { ApolloProvider } from '@apollo/client/react';
 import { StatusBar } from 'expo-status-bar';
-import Main from './src/Main';
 import { NativeRouter } from 'react-router-native';
 
+import Main from './src/Main';
+import createApolloClient from './src/utils/apolloClient';
+
+const apolloClient = createApolloClient();
+
 const App = () => {
-  return (
+  console.log("env check:", process.env.EXPO_PUBLIC_ENV);
+
+
+  return (<>
+    <StatusBar style="light" />
     <NativeRouter>
-      <StatusBar style="light" />
-      <Main />
+      <ApolloProvider client={apolloClient}>
+        <Main />
+      </ApolloProvider>
     </NativeRouter>
-  );
+  </>);
 };
 
 export default App;
