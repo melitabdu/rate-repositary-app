@@ -8,7 +8,7 @@ import createApolloClient from './src/utils/apolloClient';
 const apolloClient = createApolloClient();
 
 const App = () => {
-  console.log("env check:", process.env.EXPO_PUBLIC_ENV);
+  console.log("env check:", process.env.EXPO_PUBLIC_APOLLO_URI);
 
 
   return (<>
