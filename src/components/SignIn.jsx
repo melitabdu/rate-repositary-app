@@ -2,6 +2,7 @@
 import { Formik } from 'formik';
 import * as yup from 'yup';
 import useSignIn from '../hooks/useSignIn';
+import { useNavigate } from 'react-router-native';
 
 import {
   View,
@@ -48,17 +49,17 @@ const validationSchema = yup.object().shape({
 
 const SignIn = () => {
   const [signIn] = useSignIn();
-  
-const onSubmit = async (values) => {
-  const { username, password } = values;
+  const navigate = useNavigate();
 
-  try {
-    const { data } = await signIn({ username, password });
-    console.log(data);
-  } catch (e) {
-    console.log(e);
-  }
-};
+  const onSubmit = async (values) => {
+    try {
+      await signIn(values);
+
+      navigate('/');
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   return (
     <Formik

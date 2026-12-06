@@ -1,9 +1,10 @@
 
-import { useMutation } from '@apollo/client/react';
+import { useMutation, useApolloClient } from '@apollo/client/react';
 import { gql } from '@apollo/client';
+import useAuthStorage from './useAuthStorage';
 
 const AUTHENTICATE = gql`
-  mutation authenticate($credentials: AuthenticateInput) {
+  mutation authenticate($credentials: AuthenticateInput!) {
     authenticate(credentials: $credentials) {
       accessToken
     }
@@ -12,6 +13,8 @@ const AUTHENTICATE = gql`
 
 const useSignIn = () => {
   const [mutate, result] = useMutation(AUTHENTICATE);
+  const apolloClient = useApolloClient();
+  const authStorage = useAuthStorage();
 
   const signIn = async ({ username, password }) => {
     const response = await mutate({
@@ -22,6 +25,12 @@ const useSignIn = () => {
         },
       },
     });
+
+    const accessToken = response.data.authenticate.accessToken;
+
+    await authStorage.setAccessToken(accessToken);
+
+    await apolloClient.resetStore();
 
     return response;
   };

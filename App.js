@@ -4,21 +4,25 @@ import { NativeRouter } from 'react-router-native';
 
 import Main from './src/Main';
 import createApolloClient from './src/utils/apolloClient';
+import AuthStorage from './src/utils/authStorage';
+import AuthStorageContext from './src/contexts/AuthStorageContext';
 
-const apolloClient = createApolloClient();
+const authStorage = new AuthStorage();
+const apolloClient = createApolloClient(authStorage);
 
 const App = () => {
-  console.log("env check:", process.env.EXPO_PUBLIC_APOLLO_URI);
-
-
-  return (<>
-    <StatusBar style="light" />
-    <NativeRouter>
-      <ApolloProvider client={apolloClient}>
-        <Main />
-      </ApolloProvider>
-    </NativeRouter>
-  </>);
+  return (
+    <>
+      <StatusBar style="light" />
+      <NativeRouter>
+        <ApolloProvider client={apolloClient}>
+          <AuthStorageContext.Provider value={authStorage}>
+            <Main />
+          </AuthStorageContext.Provider>
+        </ApolloProvider>
+      </NativeRouter>
+    </>
+  );
 };
 
 export default App;
