@@ -1,8 +1,14 @@
+
 import { View, ScrollView, StyleSheet } from 'react-native';
 import Constants from 'expo-constants';
-import AppBarTab from './AppBarTab';
+import { useQuery } from '@apollo/client/react';
+import { useNavigate } from 'react-router-native';
 
+import AppBarTab from './AppBarTab';
 import Text from './Text';
+
+import { ME } from '../graphql/queries';
+import useSignOut from '../hooks/useSignOut';
 
 const styles = StyleSheet.create({
   container: {
@@ -24,6 +30,25 @@ const styles = StyleSheet.create({
 });
 
 const AppBar = () => {
+  const { data, loading, error } = useQuery(ME);
+  const signOut = useSignOut();
+  const navigate = useNavigate();
+
+  
+
+  const handleSignOut = async () => {
+  
+
+    try {
+      await signOut();
+
+    
+      navigate('/signin');
+    } catch (error) {
+      console.log('SIGN OUT ERROR:', error);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
@@ -34,12 +59,24 @@ const AppBar = () => {
         horizontal={true}
         contentContainerStyle={styles.tabs}
       >
-        <AppBarTab title="Repositories" to="/" />
-        <AppBarTab title="Sign in" to="/signin" />
-        <AppBarTab title="Tab 3" to="/" />
-        <AppBarTab title="Tab 4" to="/" />
-        <AppBarTab title="Tab 5" to="/" />
-        <AppBarTab title="Tab 6" to="/" />
+        <AppBarTab
+          title="Repositories"
+          to="/"
+        />
+
+        {data?.me ? (
+          <AppBarTab
+            title="Sign out"
+            onPress={handleSignOut}
+          />
+        ) : (
+          !loading && (
+            <AppBarTab
+              title="Sign in"
+              to="/signin"
+            />
+          )
+        )}
       </ScrollView>
     </View>
   );

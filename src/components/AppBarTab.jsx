@@ -1,3 +1,4 @@
+
 import { Pressable, Text, StyleSheet } from 'react-native';
 import { Link } from 'react-router-native';
 
@@ -12,7 +13,21 @@ const styles = StyleSheet.create({
   },
 });
 
-const AppBarTab = ({ title, to }) => {
+const AppBarTab = ({ title, to, onPress }) => {
+  if (onPress) {
+    return (
+      <Pressable
+        style={styles.tab}
+        onPress={() => {
+        
+          onPress();
+        }}
+      >
+        <Text style={styles.text}>{title}</Text>
+      </Pressable>
+    );
+  }
+
   return (
     <Link to={to} component={Pressable} style={styles.tab}>
       <Text style={styles.text}>{title}</Text>
