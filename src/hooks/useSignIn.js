@@ -17,7 +17,7 @@ const useSignIn = () => {
   const authStorage = useAuthStorage();
 
   const signIn = async ({ username, password }) => {
-    const response = await mutate({
+    const { data } = await mutate({
       variables: {
         credentials: {
           username,
@@ -26,13 +26,9 @@ const useSignIn = () => {
       },
     });
 
-    const accessToken = response.data.authenticate.accessToken;
-
-    await authStorage.setAccessToken(accessToken);
+    await authStorage.setAccessToken(data.authenticate.accessToken);
 
     await apolloClient.resetStore();
-
-    return response;
   };
 
   return [signIn, result];
