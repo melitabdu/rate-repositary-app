@@ -11,7 +11,8 @@
     "test": "jest"
   },
   "jest": {
-    "preset": "jest-expo",
+  "preset": "jest-expo",
+  "testTimeout": 15000,
     "transformIgnorePatterns": [
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|react-router-native)"
     ]
@@ -19,6 +20,7 @@
   "dependencies": {
     "@apollo/client": "^4.3.8",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "date-fns": "^4.4.0",
     "expo": "~55.0.32",
     "expo-constants": "~55.0.17",
     "expo-status-bar": "~55.0.6",

@@ -30,6 +30,7 @@ export const ME = gql`
   }
 `;
 
+
 export const GET_REPOSITORY = gql`
   query Repository($repositoryId: ID!) {
     repository(id: $repositoryId) {
@@ -43,6 +44,20 @@ export const GET_REPOSITORY = gql`
       ratingAverage
       url
       ownerAvatarUrl
+      reviews {
+        edges {
+          node {
+            id
+            text
+            rating
+            createdAt
+            user {
+              id
+              username
+            }
+          }
+        }
+      }
     }
   }
 `;
