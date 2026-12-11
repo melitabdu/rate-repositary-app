@@ -1,8 +1,10 @@
+
 import { View, StyleSheet } from 'react-native';
 import { Routes, Route, Navigate } from 'react-router-native';
 
 import RepositoryList from './components/RepositoryList';
 import SignIn from './components/SignIn';
+import SingleRepository from './components/SingleRepository';
 import AppBar from './components/AppBar';
 
 const styles = StyleSheet.create({
@@ -26,6 +28,11 @@ const Main = () => {
         <Route
           path="/signin"
           element={<SignIn />}
+        />
+
+        <Route
+          path="/repositories/:id"
+          element={<SingleRepository />}
         />
 
         <Route

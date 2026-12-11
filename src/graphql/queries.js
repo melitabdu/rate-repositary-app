@@ -1,3 +1,4 @@
+
 import { gql } from '@apollo/client';
 
 export const GET_REPOSITORIES = gql`
@@ -19,11 +20,29 @@ export const GET_REPOSITORIES = gql`
     }
   }
 `;
+
 export const ME = gql`
   query {
     me {
       id
       username
+    }
+  }
+`;
+
+export const GET_REPOSITORY = gql`
+  query Repository($repositoryId: ID!) {
+    repository(id: $repositoryId) {
+      id
+      fullName
+      description
+      language
+      forksCount
+      stargazersCount
+      reviewCount
+      ratingAverage
+      url
+      ownerAvatarUrl
     }
   }
 `;

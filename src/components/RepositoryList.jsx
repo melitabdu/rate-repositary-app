@@ -1,11 +1,21 @@
 
-import { FlatList, View, StyleSheet } from 'react-native';
+import {
+  FlatList,
+  View,
+  StyleSheet,
+  Pressable,
+} from 'react-native';
+
+import { useNavigate } from 'react-router-native';
 
 import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem';
 
-// 1. Component responsible for displaying repositories
-export const RepositoryListContainer = ({ repositories }) => {
+// Component responsible for displaying repositories
+export const RepositoryListContainer = ({
+  repositories,
+  onRepositoryPress = () => {},
+}) => {
   const repositoryNodes = repositories?.edges?.map(
     edge => edge.node
   ) ?? [];
@@ -14,15 +24,20 @@ export const RepositoryListContainer = ({ repositories }) => {
     <FlatList
       data={repositoryNodes}
       ItemSeparatorComponent={() => <View style={styles.separator} />}
-      renderItem={({ item }) => <RepositoryItem item={item} />}
+      renderItem={({ item }) => (
+        <Pressable onPress={() => onRepositoryPress(item.id)}>
+          <RepositoryItem item={item} />
+        </Pressable>
+      )}
       keyExtractor={item => item.id}
     />
   );
 };
 
-// 2. Component responsible for fetching repositories
+// Component responsible for fetching repositories
 const RepositoryList = () => {
   const { repositories, loading, error } = useRepositories();
+  const navigate = useNavigate();
 
   if (loading) {
     return null;
@@ -33,7 +48,12 @@ const RepositoryList = () => {
     return null;
   }
 
-  return <RepositoryListContainer repositories={repositories} />;
+  return (
+    <RepositoryListContainer
+      repositories={repositories}
+      onRepositoryPress={(id) => navigate(`/repositories/${id}`)}
+    />
+  );
 };
 
 const styles = StyleSheet.create({

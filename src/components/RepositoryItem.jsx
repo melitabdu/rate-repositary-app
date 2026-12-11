@@ -1,5 +1,11 @@
 
-import { View, Image, StyleSheet } from 'react-native';
+import {
+  View,
+  Image,
+  StyleSheet,
+  Button,
+  Linking,
+} from 'react-native';
 
 import Text from './Text';
 import theme from '../theme';
@@ -54,7 +60,7 @@ const RepositoryStats = ({ item }) => {
   );
 };
 
-const RepositoryItem = ({ item }) => {
+const RepositoryItem = ({ item, showGitHubButton = false }) => {
   return (
     <View testID="repositoryItem" style={styles.container}>
       <View style={styles.header}>
@@ -87,6 +93,13 @@ const RepositoryItem = ({ item }) => {
       </View>
 
       <RepositoryStats item={item} />
+
+      {showGitHubButton && (
+        <Button
+          title="Open in GitHub"
+          onPress={() => Linking.openURL(item.url)}
+        />
+      )}
     </View>
   );
 };
@@ -96,29 +109,24 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#ffffff',
   },
-
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
   },
-
   avatar: {
     width: 64,
     height: 64,
     borderRadius: 5,
     marginRight: 12,
   },
-
   repositoryInfo: {
     flex: 1,
   },
-
   description: {
     fontSize: 14,
     marginTop: 5,
     marginBottom: 10,
   },
-
   language: {
     backgroundColor: theme.colors.primary,
     color: '#ffffff',
@@ -128,18 +136,15 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 4,
   },
-
   stats: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 22,
   },
-
   stat: {
     flex: 1,
     alignItems: 'center',
   },
-
   statLabel: {
     fontSize: 12,
     marginTop: 4,
