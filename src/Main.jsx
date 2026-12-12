@@ -6,6 +6,7 @@ import RepositoryList from './components/RepositoryList';
 import SignIn from './components/SignIn';
 import SingleRepository from './components/SingleRepository';
 import AppBar from './components/AppBar';
+import CreateReview from './components/CreateReview';
 
 const styles = StyleSheet.create({
   container: {
@@ -34,6 +35,10 @@ const Main = () => {
           path="/repositories/:id"
           element={<SingleRepository />}
         />
+        <Route
+  path="/review"
+  element={<CreateReview />}
+/>
 
         <Route
           path="*"

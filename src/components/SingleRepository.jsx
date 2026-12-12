@@ -28,9 +28,10 @@ const SingleRepository = () => {
     variables: {
       repositoryId: id,
     },
+      fetchPolicy: 'cache-and-network',
   });
 
-  if (loading) {
+  if (loading && !data) {
     return null;
   }
 

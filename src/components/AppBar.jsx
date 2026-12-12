@@ -65,10 +65,17 @@ const AppBar = () => {
         />
 
         {data?.me ? (
-          <AppBarTab
-            title="Sign out"
-            onPress={handleSignOut}
-          />
+  <>
+    <AppBarTab
+      title="Create a review"
+      to="/review"
+    />
+
+    <AppBarTab
+      title="Sign out"
+      onPress={handleSignOut}
+    />
+  </>
         ) : (
           !loading && (
             <AppBarTab
