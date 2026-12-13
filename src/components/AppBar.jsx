@@ -30,19 +30,13 @@ const styles = StyleSheet.create({
 });
 
 const AppBar = () => {
-  const { data, loading, error } = useQuery(ME);
+  const { data, loading } = useQuery(ME);
   const signOut = useSignOut();
   const navigate = useNavigate();
 
-  
-
   const handleSignOut = async () => {
-  
-
     try {
       await signOut();
-
-    
       navigate('/signin');
     } catch (error) {
       console.log('SIGN OUT ERROR:', error);
@@ -65,23 +59,30 @@ const AppBar = () => {
         />
 
         {data?.me ? (
-  <>
-    <AppBarTab
-      title="Create a review"
-      to="/review"
-    />
+          <>
+            <AppBarTab
+              title="Create a review"
+              to="/review"
+            />
 
-    <AppBarTab
-      title="Sign out"
-      onPress={handleSignOut}
-    />
-  </>
+            <AppBarTab
+              title="Sign out"
+              onPress={handleSignOut}
+            />
+          </>
         ) : (
           !loading && (
-            <AppBarTab
-              title="Sign in"
-              to="/signin"
-            />
+            <>
+              <AppBarTab
+                title="Sign in"
+                to="/signin"
+              />
+
+              <AppBarTab
+                title="Sign up"
+                to="/signup"
+              />
+            </>
           )
         )}
       </ScrollView>
