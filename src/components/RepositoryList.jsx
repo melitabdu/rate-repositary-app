@@ -5,6 +5,8 @@ import {
   StyleSheet,
   Pressable,
 } from 'react-native';
+import { useState } from 'react';
+import { Picker } from '@react-native-picker/picker';
 
 import { useNavigate } from 'react-router-native';
 
@@ -35,8 +37,37 @@ export const RepositoryListContainer = ({
 };
 
 // Component responsible for fetching repositories
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  separator: {
+    height: 10,
+  },
+});
+
 const RepositoryList = () => {
-  const { repositories, loading, error } = useRepositories();
+  const [selectedSort, setSelectedSort] = useState('latest');
+
+  const sortingOptions = {
+    latest: {
+      orderBy: 'CREATED_AT',
+      orderDirection: 'DESC',
+    },
+    highest: {
+      orderBy: 'RATING_AVERAGE',
+      orderDirection: 'DESC',
+    },
+    lowest: {
+      orderBy: 'RATING_AVERAGE',
+      orderDirection: 'ASC',
+    },
+  };
+
+  const { repositories, loading, error } = useRepositories(
+    sortingOptions[selectedSort]
+  );
+
   const navigate = useNavigate();
 
   if (loading) {
@@ -49,17 +80,23 @@ const RepositoryList = () => {
   }
 
   return (
-    <RepositoryListContainer
-      repositories={repositories}
-      onRepositoryPress={(id) => navigate(`/repositories/${id}`)}
-    />
+    <View style={styles.container}>
+      <Picker
+        selectedValue={selectedSort}
+        onValueChange={value => setSelectedSort(value)}
+      >
+        <Picker.Item label="Latest repositories" value="latest" />
+        <Picker.Item label="Highest rated repositories" value="highest" />
+        <Picker.Item label="Lowest rated repositories" value="lowest" />
+      </Picker>
+
+      <RepositoryListContainer
+        repositories={repositories}
+        onRepositoryPress={id => navigate(`/repositories/${id}`)}
+      />
+    </View>
   );
 };
 
-const styles = StyleSheet.create({
-  separator: {
-    height: 10,
-  },
-});
 
 export default RepositoryList;
