@@ -8,6 +8,8 @@ import SingleRepository from './components/SingleRepository';
 import AppBar from './components/AppBar';
 import CreateReview from './components/CreateReview';
 import SignUp from './components/SignUp';
+import MyReviews from './components/MyReviews';
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -30,19 +32,26 @@ const Main = () => {
           path="/signin"
           element={<SignIn />}
         />
+
         <Route
-  path="/signup"
-  element={<SignUp />}
-/>
+          path="/signup"
+          element={<SignUp />}
+        />
 
         <Route
           path="/repositories/:id"
           element={<SingleRepository />}
         />
+
         <Route
-  path="/review"
-  element={<CreateReview />}
-/>
+          path="/review"
+          element={<CreateReview />}
+        />
+
+        <Route
+          path="/my-reviews"
+          element={<MyReviews />}
+        />
 
         <Route
           path="*"

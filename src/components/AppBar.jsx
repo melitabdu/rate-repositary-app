@@ -66,6 +66,11 @@ const AppBar = () => {
             />
 
             <AppBarTab
+              title="My reviews"
+              to="/my-reviews"
+            />
+
+            <AppBarTab
               title="Sign out"
               onPress={handleSignOut}
             />
