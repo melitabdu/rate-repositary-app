@@ -15,6 +15,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#e1e4e8',
   },
+  content: {
+    flex: 1,
+  },
 });
 
 const Main = () => {
@@ -22,42 +25,44 @@ const Main = () => {
     <View style={styles.container}>
       <AppBar />
 
-      <Routes>
-        <Route
-          path="/"
-          element={<RepositoryList />}
-        />
+      <View style={styles.content}>
+        <Routes>
+          <Route
+            path="/"
+            element={<RepositoryList />}
+          />
 
-        <Route
-          path="/signin"
-          element={<SignIn />}
-        />
+          <Route
+            path="/signin"
+            element={<SignIn />}
+          />
 
-        <Route
-          path="/signup"
-          element={<SignUp />}
-        />
+          <Route
+            path="/signup"
+            element={<SignUp />}
+          />
 
-        <Route
-          path="/repositories/:id"
-          element={<SingleRepository />}
-        />
+          <Route
+            path="/repositories/:id"
+            element={<SingleRepository />}
+          />
 
-        <Route
-          path="/review"
-          element={<CreateReview />}
-        />
+          <Route
+            path="/review"
+            element={<CreateReview />}
+          />
 
-        <Route
-          path="/my-reviews"
-          element={<MyReviews />}
-        />
+          <Route
+            path="/my-reviews"
+            element={<MyReviews />}
+          />
 
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
-      </Routes>
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
+          />
+        </Routes>
+      </View>
     </View>
   );
 };

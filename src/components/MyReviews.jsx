@@ -1,7 +1,6 @@
 
-import { FlatList, View, StyleSheet, Pressable } from 'react-native';
+import { FlatList, View, StyleSheet } from 'react-native';
 import { useQuery } from '@apollo/client/react';
-import { useNavigate } from 'react-router-native';
 
 import { ME } from '../graphql/queries';
 import ReviewItem from './ReviewItem';
@@ -15,11 +14,6 @@ const styles = StyleSheet.create({
     height: 10,
     backgroundColor: '#e1e4e8',
   },
-  repositoryName: {
-    backgroundColor: 'white',
-    padding: 15,
-    fontWeight: 'bold',
-  },
   empty: {
     padding: 20,
     textAlign: 'center',
@@ -27,14 +21,12 @@ const styles = StyleSheet.create({
 });
 
 const MyReviews = () => {
-  const { data, loading, error } = useQuery(ME, {
+  const { data, loading, error, refetch } = useQuery(ME, {
     variables: {
       includeReviews: true,
     },
     fetchPolicy: 'network-only',
   });
-
-  const navigate = useNavigate();
 
   if (loading && !data) {
     return <Text>Loading your reviews...</Text>;
@@ -45,15 +37,8 @@ const MyReviews = () => {
     return <Text>Unable to load your reviews.</Text>;
   }
 
-  console.log('Logged-in user:', data?.me?.username);
-  console.log('User data:', data?.me);
-  console.log('Reviews data:', data?.me?.reviews);
-
   const reviews =
     data?.me?.reviews?.edges?.map(edge => edge.node) ?? [];
-
-  console.log('My review count:', reviews.length);
-  console.log('My reviews:', reviews);
 
   return (
     <View style={styles.container}>
@@ -69,19 +54,10 @@ const MyReviews = () => {
           </Text>
         }
         renderItem={({ item }) => (
-          <View>
-            <Pressable
-              onPress={() =>
-                navigate(`/repositories/${item.repository.id}`)
-              }
-            >
-              <Text style={styles.repositoryName}>
-                {item.repository.fullName}
-              </Text>
-            </Pressable>
-
-            <ReviewItem review={item} />
-          </View>
+          <ReviewItem
+            review={item}
+            refetch={refetch}
+          />
         )}
       />
     </View>
